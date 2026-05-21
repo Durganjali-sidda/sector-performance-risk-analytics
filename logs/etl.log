@@ -1,0 +1,367 @@
+2026-05-08 18:44:26,644 - INFO - Pipeline started in transform mode
+2026-05-08 18:44:26,644 - INFO - Reading raw sector data from DB
+2026-05-08 18:44:26,827 - INFO - Creating quarterly metrics
+2026-05-08 18:44:26,912 - INFO - Creating yearly metrics
+2026-05-08 18:44:26,977 - INFO - Loading quarterly metrics
+2026-05-08 18:44:27,143 - INFO - Loading yearly metrics
+2026-05-08 18:44:27,181 - INFO - Pipeline completed
+2026-05-08 20:17:13,799 - INFO - Pipeline started in analytics mode
+2026-05-08 20:17:13,800 - INFO - Starting analytics layer
+2026-05-08 20:17:13,801 - INFO - Starting SQL analytics execution
+2026-05-08 20:17:13,801 - INFO - Running SQL file: moving_averages.sql
+2026-05-08 20:17:13,915 - ERROR - Error in moving_averages.sql: (psycopg2.errors.UndefinedFunction) function round(double precision, integer) does not exist
+LINE 19:     ROUND(
+             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+[SQL: -- =====================================
+-- File: moving_averages.sql
+-- Purpose:
+-- Calculate 2-quarter moving averages
+-- =====================================
+
+DROP TABLE IF EXISTS moving_averages;
+
+CREATE TABLE moving_averages AS
+
+SELECT
+
+    sector,
+
+    date,
+
+    quarter_close,
+
+    ROUND(
+        AVG(quarter_close) OVER (
+            PARTITION BY sector
+            ORDER BY date
+            ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+        ),
+        2
+    ) AS moving_avg_2q
+
+FROM quarterly_sector_metrics;]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-08 20:17:13,915 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-08 20:17:13,975 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-08 20:17:13,976 - INFO - Running SQL file: sector_rankings.sql
+2026-05-08 20:17:13,995 - INFO - Successfully completed: sector_rankings.sql
+2026-05-08 20:17:13,995 - INFO - Running SQL file: sector_strength.sql
+2026-05-08 20:17:14,013 - INFO - Successfully completed: sector_strength.sql
+2026-05-08 20:17:14,013 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-08 20:17:14,028 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-08 20:17:14,028 - INFO - Running SQL file: yoy_growth.sql
+2026-05-08 20:17:14,038 - ERROR - Error in yoy_growth.sql: (psycopg2.errors.UndefinedFunction) function round(double precision, integer) does not exist
+LINE 24:     ROUND(
+             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+[SQL: -- =====================================
+-- File: yoy_growth.sql
+-- Purpose:
+-- Calculate year-over-year growth
+-- =====================================
+
+DROP TABLE IF EXISTS yoy_growth;
+
+CREATE TABLE yoy_growth AS
+
+SELECT
+
+    sector,
+
+    date,
+
+    year_close,
+
+    LAG(year_close) OVER (
+        PARTITION BY sector
+        ORDER BY date
+    ) AS previous_year_close,
+
+    ROUND(
+        (
+            (year_close - LAG(year_close) OVER (
+                PARTITION BY sector
+                ORDER BY date
+            ))
+            /
+            LAG(year_close) OVER (
+                PARTITION BY sector
+                ORDER BY date
+            )
+        ) * 100,
+        2
+    ) AS yoy_growth_percent
+
+FROM yearly_sector_metrics;]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-08 20:17:14,038 - INFO - Completed SQL analytics execution
+2026-05-08 20:17:14,038 - INFO - Analytics layer completed
+2026-05-08 20:17:14,038 - INFO - Pipeline completed
+2026-05-08 20:47:01,032 - INFO - Pipeline started in analytics mode
+2026-05-08 20:47:01,032 - INFO - Starting analytics layer
+2026-05-08 20:47:01,033 - INFO - Starting SQL analytics execution
+2026-05-08 20:47:01,033 - INFO - Running SQL file: moving_averages.sql
+2026-05-08 20:47:01,203 - INFO - Successfully completed: moving_averages.sql
+2026-05-08 20:47:01,203 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-08 20:47:01,218 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-08 20:47:01,218 - INFO - Running SQL file: sector_rankings.sql
+2026-05-08 20:47:01,230 - INFO - Successfully completed: sector_rankings.sql
+2026-05-08 20:47:01,230 - INFO - Running SQL file: sector_strength.sql
+2026-05-08 20:47:01,242 - INFO - Successfully completed: sector_strength.sql
+2026-05-08 20:47:01,242 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-08 20:47:01,254 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-08 20:47:01,254 - INFO - Running SQL file: yoy_growth.sql
+2026-05-08 20:47:01,273 - INFO - Successfully completed: yoy_growth.sql
+2026-05-08 20:47:01,273 - INFO - Completed SQL analytics execution
+2026-05-08 20:47:01,273 - INFO - Analytics layer completed
+2026-05-08 20:47:01,273 - INFO - Pipeline completed
+
+
+2026-05-11 17:41:26,946 - INFO - Pipeline started in transform mode
+2026-05-11 17:41:26,947 - INFO - Reading raw sector data from DB
+2026-05-11 17:41:27,144 - INFO - Creating quarterly metrics
+2026-05-11 17:41:27,231 - INFO - Quarterly metrics created
+2026-05-11 17:41:27,231 - INFO - Creating yearly metrics
+2026-05-11 17:41:27,291 - INFO - Yearly metrics created
+2026-05-11 17:41:27,291 - INFO - Loading quarterly metrics
+2026-05-11 17:41:27,508 - INFO - Loading yearly metrics
+2026-05-11 17:41:27,550 - INFO - Pipeline completed
+2026-05-11 17:44:59,442 - INFO - Pipeline started in analytics mode
+2026-05-11 17:44:59,443 - INFO - Starting analytics layer
+2026-05-11 17:44:59,443 - INFO - Starting SQL analytics execution
+2026-05-11 17:44:59,445 - INFO - Running SQL file: moving_averages.sql
+2026-05-11 17:44:59,532 - INFO - Successfully completed: moving_averages.sql
+2026-05-11 17:44:59,533 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-11 17:44:59,542 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-11 17:44:59,543 - INFO - Running SQL file: sector_rankings.sql
+2026-05-11 17:44:59,552 - INFO - Successfully completed: sector_rankings.sql
+2026-05-11 17:44:59,553 - INFO - Running SQL file: sector_strength.sql
+2026-05-11 17:44:59,564 - INFO - Successfully completed: sector_strength.sql
+2026-05-11 17:44:59,564 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-11 17:44:59,575 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-11 17:44:59,575 - INFO - Running SQL file: yoy_growth.sql
+2026-05-11 17:44:59,587 - INFO - Successfully completed: yoy_growth.sql
+2026-05-11 17:44:59,587 - INFO - Completed SQL analytics execution
+2026-05-11 17:44:59,587 - INFO - Analytics layer completed
+2026-05-11 17:44:59,588 - INFO - Pipeline completed
+
+2026-05-11 18:09:41,391 - INFO - Pipeline started in transform mode
+2026-05-11 18:09:41,391 - INFO - Reading raw sector data from DB
+2026-05-11 18:09:41,563 - INFO - Creating quarterly metrics
+2026-05-11 18:09:41,637 - INFO - Quarterly metrics created
+2026-05-11 18:09:41,638 - INFO - Creating yearly metrics
+2026-05-11 18:09:41,696 - INFO - Yearly metrics created
+2026-05-11 18:09:41,697 - INFO - Loading quarterly metrics
+2026-05-11 18:09:41,819 - INFO - Loading yearly metrics
+2026-05-11 18:09:41,855 - INFO - Pipeline completed
+
+2026-05-12 15:35:02,856 - INFO - Pipeline started in analytics mode
+2026-05-12 15:35:02,858 - INFO - Starting analytics layer
+2026-05-12 15:35:02,858 - INFO - Starting SQL analytics execution
+2026-05-12 15:35:02,860 - INFO - Running SQL file: moving_averages.sql
+2026-05-12 15:35:03,176 - INFO - Successfully completed: moving_averages.sql
+2026-05-12 15:35:03,177 - INFO - Running SQL file: qoq_growth.sql
+2026-05-12 15:35:03,191 - ERROR - Error in qoq_growth.sql: (psycopg2.errors.UndefinedFunction) function round(double precision, integer) does not exist
+LINE 31:     ROUND(
+             ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+[SQL: -- =====================================
+-- File: qoq_growth.sql
+-- Purpose:
+-- Calculate quarter-over-quarter growth
+-- =====================================
+
+DROP TABLE IF EXISTS qoq_growth;
+
+CREATE TABLE qoq_growth AS
+
+SELECT
+
+    sector,
+
+    date,
+
+    financial_year,
+
+    financial_quarter,
+
+    quarter_close,
+
+    LAG(quarter_close) OVER (
+
+        PARTITION BY sector
+
+        ORDER BY date
+
+    ) AS previous_quarter_close,
+
+    ROUND(
+
+        (
+
+            (
+
+                quarter_close -
+
+                LAG(quarter_close) OVER (
+
+                    PARTITION BY sector
+
+                    ORDER BY date
+
+                )
+
+            )
+
+            /
+
+            LAG(quarter_close) OVER (
+
+                PARTITION BY sector
+
+                ORDER BY date
+
+            )
+
+        ) * 100
+
+        ::NUMERIC,
+
+        2
+
+    ) AS qoq_growth_percent
+
+FROM quarterly_sector_metrics
+
+WHERE sector != 'NIFTY_50';]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-12 15:35:03,192 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-12 15:35:03,220 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-12 15:35:03,220 - INFO - Running SQL file: quarterly_volume_rankings.sql
+2026-05-12 15:35:03,243 - INFO - Successfully completed: quarterly_volume_rankings.sql
+2026-05-12 15:35:03,245 - INFO - Running SQL file: sector_rankings.sql
+2026-05-12 15:35:03,270 - INFO - Successfully completed: sector_rankings.sql
+2026-05-12 15:35:03,271 - INFO - Running SQL file: sector_strength.sql
+2026-05-12 15:35:03,285 - ERROR - Error in sector_strength.sql: (psycopg2.errors.UndefinedTable) relation "qoq_growth" does not exist
+LINE 35: FROM qoq_growth
+              ^
+
+[SQL: -- =====================================
+-- File: sector_strength.sql
+-- Purpose:
+-- Classify sector strength
+-- =====================================
+
+DROP TABLE IF EXISTS sector_strength;
+
+CREATE TABLE sector_strength AS
+
+SELECT
+
+    sector,
+
+    financial_year,
+
+    financial_quarter,
+
+    date,
+
+    qoq_growth_percent,
+
+    CASE
+
+        WHEN qoq_growth_percent >= 10
+            THEN 'Strong'
+
+        WHEN qoq_growth_percent >= 3
+            THEN 'Moderate'
+
+        ELSE 'Weak'
+
+    END AS sector_strength
+
+FROM qoq_growth
+
+WHERE sector != 'NIFTY_50';]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-05-12 15:35:03,285 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-12 15:35:03,310 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-12 15:35:03,311 - INFO - Running SQL file: yoy_growth.sql
+2026-05-12 15:35:03,335 - INFO - Successfully completed: yoy_growth.sql
+2026-05-12 15:35:03,335 - INFO - Completed SQL analytics execution
+2026-05-12 15:35:03,335 - INFO - Analytics layer completed
+2026-05-12 15:35:03,335 - INFO - Pipeline completed
+2026-05-12 15:40:29,672 - INFO - Pipeline started in analytics mode
+2026-05-12 15:40:29,672 - INFO - Starting analytics layer
+2026-05-12 15:40:29,673 - INFO - Starting SQL analytics execution
+2026-05-12 15:40:29,674 - INFO - Running SQL file: moving_averages.sql
+2026-05-12 15:40:29,830 - INFO - Successfully completed: moving_averages.sql
+2026-05-12 15:40:29,831 - INFO - Running SQL file: qoq_growth.sql
+2026-05-12 15:40:29,852 - INFO - Successfully completed: qoq_growth.sql
+2026-05-12 15:40:29,853 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-12 15:40:29,867 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-12 15:40:29,868 - INFO - Running SQL file: quarterly_volume_rankings.sql
+2026-05-12 15:40:29,881 - INFO - Successfully completed: quarterly_volume_rankings.sql
+2026-05-12 15:40:29,881 - INFO - Running SQL file: sector_rankings.sql
+2026-05-12 15:40:29,894 - INFO - Successfully completed: sector_rankings.sql
+2026-05-12 15:40:29,895 - INFO - Running SQL file: sector_strength.sql
+2026-05-12 15:40:29,907 - INFO - Successfully completed: sector_strength.sql
+2026-05-12 15:40:29,908 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-12 15:40:29,922 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-12 15:40:29,923 - INFO - Running SQL file: yoy_growth.sql
+2026-05-12 15:40:29,934 - INFO - Successfully completed: yoy_growth.sql
+2026-05-12 15:40:29,935 - INFO - Completed SQL analytics execution
+2026-05-12 15:40:29,935 - INFO - Analytics layer completed
+2026-05-12 15:40:29,936 - INFO - Pipeline completed
+2026-05-12 15:41:58,210 - INFO - 
+============================================================
+2026-05-12 15:41:58,210 - INFO - Pipeline started in analytics mode
+2026-05-12 15:41:58,211 - INFO - Starting analytics layer
+2026-05-12 15:41:58,211 - INFO - Starting SQL analytics execution
+2026-05-12 15:41:58,213 - INFO - Running SQL file: moving_averages.sql
+2026-05-12 15:41:58,360 - INFO - Successfully completed: moving_averages.sql
+2026-05-12 15:41:58,361 - INFO - Running SQL file: qoq_growth.sql
+2026-05-12 15:41:58,374 - INFO - Successfully completed: qoq_growth.sql
+2026-05-12 15:41:58,374 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-12 15:41:58,386 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-12 15:41:58,387 - INFO - Running SQL file: quarterly_volume_rankings.sql
+2026-05-12 15:41:58,400 - INFO - Successfully completed: quarterly_volume_rankings.sql
+2026-05-12 15:41:58,401 - INFO - Running SQL file: sector_rankings.sql
+2026-05-12 15:41:58,414 - INFO - Successfully completed: sector_rankings.sql
+2026-05-12 15:41:58,415 - INFO - Running SQL file: sector_strength.sql
+2026-05-12 15:41:58,426 - INFO - Successfully completed: sector_strength.sql
+2026-05-12 15:41:58,427 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-12 15:41:58,437 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-12 15:41:58,438 - INFO - Running SQL file: yoy_growth.sql
+2026-05-12 15:41:58,450 - INFO - Successfully completed: yoy_growth.sql
+2026-05-12 15:41:58,450 - INFO - Completed SQL analytics execution
+2026-05-12 15:41:58,451 - INFO - Analytics layer completed
+2026-05-12 15:41:58,451 - INFO - Pipeline completed
+2026-05-14 17:37:49,157 - INFO - 
+============================================================
+2026-05-14 17:37:49,159 - INFO - Pipeline started in analytics mode
+2026-05-14 17:37:49,159 - INFO - Starting analytics layer
+2026-05-14 17:37:49,160 - INFO - Starting SQL analytics execution
+2026-05-14 17:37:49,161 - INFO - Running SQL file: moving_averages.sql
+2026-05-14 17:37:49,434 - INFO - Successfully completed: moving_averages.sql
+2026-05-14 17:37:49,435 - INFO - Running SQL file: qoq_growth.sql
+2026-05-14 17:37:49,464 - INFO - Successfully completed: qoq_growth.sql
+2026-05-14 17:37:49,465 - INFO - Running SQL file: quarterly_trends.sql
+2026-05-14 17:37:49,490 - INFO - Successfully completed: quarterly_trends.sql
+2026-05-14 17:37:49,490 - INFO - Running SQL file: quarterly_volume_rankings.sql
+2026-05-14 17:37:49,514 - INFO - Successfully completed: quarterly_volume_rankings.sql
+2026-05-14 17:37:49,515 - INFO - Running SQL file: sector_rankings.sql
+2026-05-14 17:37:49,542 - INFO - Successfully completed: sector_rankings.sql
+2026-05-14 17:37:49,544 - INFO - Running SQL file: sector_strength.sql
+2026-05-14 17:37:49,571 - INFO - Successfully completed: sector_strength.sql
+2026-05-14 17:37:49,571 - INFO - Running SQL file: top_volume_sectors.sql
+2026-05-14 17:37:49,596 - INFO - Successfully completed: top_volume_sectors.sql
+2026-05-14 17:37:49,597 - INFO - Running SQL file: yoy_growth.sql
+2026-05-14 17:37:49,621 - INFO - Successfully completed: yoy_growth.sql
+2026-05-14 17:37:49,622 - INFO - Completed SQL analytics execution
+2026-05-14 17:37:49,622 - INFO - Analytics layer completed
+2026-05-14 17:37:49,623 - INFO - Pipeline completed

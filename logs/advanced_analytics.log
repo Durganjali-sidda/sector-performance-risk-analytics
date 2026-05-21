@@ -1,0 +1,50 @@
+2026-05-10 11:54:00,249 - INFO - Starting advanced analytics pipeline
+2026-05-10 11:54:00,250 - INFO - Starting volatility analysis
+2026-05-10 11:54:00,582 - INFO - Completed volatility analysis
+2026-05-10 11:54:00,582 - INFO - Starting rolling returns analysis
+2026-05-10 11:54:00,615 - INFO - Completed rolling returns analysis
+2026-05-10 11:54:00,615 - INFO - Starting Sharpe ratio analysis
+2026-05-10 11:54:00,639 - INFO - Completed Sharpe ratio analysis
+2026-05-10 11:54:00,639 - INFO - Starting drawdown analysis
+2026-05-10 11:54:00,669 - INFO - Completed drawdown analysis
+2026-05-10 11:54:00,669 - INFO - Starting correlation analysis
+2026-05-10 11:54:00,705 - INFO - Completed correlation analysis
+2026-05-10 11:54:00,706 - INFO - Completed advanced analytics pipeline
+
+2026-05-11 17:45:59,301 - INFO - Starting advanced analytics pipeline
+2026-05-11 17:45:59,301 - INFO - Starting volatility analysis
+2026-05-11 17:45:59,499 - INFO - Completed volatility analysis
+2026-05-11 17:45:59,499 - INFO - Starting rolling returns analysis
+2026-05-11 17:45:59,550 - INFO - Completed rolling returns analysis
+2026-05-11 17:45:59,550 - INFO - Starting Sharpe ratio analysis
+2026-05-11 17:45:59,591 - INFO - Completed Sharpe ratio analysis
+2026-05-11 17:45:59,592 - INFO - Starting drawdown analysis
+2026-05-11 17:45:59,646 - INFO - Completed drawdown analysis
+2026-05-11 17:45:59,648 - INFO - Starting correlation analysis
+2026-05-11 17:45:59,703 - INFO - Completed correlation analysis
+2026-05-11 17:45:59,703 - INFO - Completed advanced analytics pipeline
+2026-05-12 16:05:00,579 - INFO - 
+================================================================================
+2026-05-12 16:05:00,580 - INFO - Starting advanced analytics pipeline
+2026-05-12 16:05:00,581 - INFO - Running long-term volatility analysis
+2026-05-12 16:05:00,581 - INFO - Starting volatility analysis
+2026-05-12 16:05:00,971 - INFO - Completed volatility analysis
+2026-05-12 16:05:00,971 - INFO - Running long-term Sharpe ratio analysis
+2026-05-12 16:05:00,971 - INFO - Starting Sharpe ratio analysis
+2026-05-12 16:05:01,027 - INFO - Completed Sharpe ratio analysis
+2026-05-12 16:05:01,027 - INFO - Running quarterly volatility analysis
+2026-05-12 16:05:01,027 - INFO - Starting quarterly volatility analysis
+2026-05-12 16:05:01,068 - INFO - Completed quarterly volatility analysis
+2026-05-12 16:05:01,068 - INFO - Running rolling returns analysis
+2026-05-12 16:05:01,068 - INFO - Starting rolling returns analysis
+2026-05-12 16:05:01,139 - INFO - Completed rolling returns analysis
+2026-05-12 16:05:01,140 - INFO - Running quarterly Sharpe ratio analysis
+2026-05-12 16:05:01,140 - INFO - Starting quarterly Sharpe ratio analysis
+2026-05-12 16:05:01,175 - INFO - Completed quarterly Sharpe ratio analysis
+2026-05-12 16:05:01,175 - INFO - Running quarterly drawdown analysis
+2026-05-12 16:05:01,175 - INFO - Starting quarterly drawdown analysis
+2026-05-12 16:05:01,208 - INFO - Completed quarterly drawdown analysis
+2026-05-12 16:05:01,208 - INFO - Running sector correlation analysis
+2026-05-12 16:05:01,208 - INFO - Starting sector correlation analysis
+2026-05-12 16:05:01,278 - INFO - Completed sector correlation analysis
+2026-05-12 16:05:01,278 - INFO - Completed advanced analytics pipeline
